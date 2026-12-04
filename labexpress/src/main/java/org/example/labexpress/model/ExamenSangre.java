@@ -2,17 +2,19 @@ package org.example.labexpress.model;
 
 public class ExamenSangre extends ExamenDomiciliario implements PreparacionExamen{
     public static final String TIPO = "Examen de Sangre";
-    private static final int ARANCEL_BASE = 15000;
+    private static final int ARANCEL_BASE_SANGRE = 15000;
     private static final int COSTO_POR_TUBO = 2500;
     private static final int TUBOS_MINIMO = 1;
     private static final int TUBOS_MAXIMO = 10;
+    private static final int ENTREGA_AYUNO = 24;
+    private static final int ENTREGA_SIN_AYUNO = 12;
 
     private int cantidadTubos;
     private boolean requiereAyuno;
 
     public ExamenSangre(int id, String codigo, String padecimiento, String urgencia, double distanciaTraslado, String estado, int cantidadTubos, boolean requiereAyuno) {
         super(id, codigo, padecimiento, urgencia, distanciaTraslado, estado);
-        this.cantidadTubos = cantidadTubos;
+        setCantidadTubos(cantidadTubos);
         this.requiereAyuno = requiereAyuno;
     }
 
@@ -31,11 +33,35 @@ public class ExamenSangre extends ExamenDomiciliario implements PreparacionExame
         return requiereAyuno;
     }
 
+    @Override
     public void setRequiereAyuno(boolean requiereAyuno) {
         this.requiereAyuno = requiereAyuno;
     }
-    @Override
-    public int calculoRecargoComun(){
 
+    @Override
+    public int calculoArancelTotal() {
+        int arancelPropio = ARANCEL_BASE_SANGRE + (cantidadTubos * COSTO_POR_TUBO);
+        return arancelPropio + calculoRecargoComun();
     }
+
+    @Override
+    public String obtenerIndicaciones(){
+        if (requiereAyuno){
+            return "El paciente debe asistir con ayuno previo según indicación médica";
+        }
+        return "No requiere ayuno previo";
+    }
+
+    @Override
+    public int calculoTiempoEntrega(){
+        if (requiereAyuno){
+            return ENTREGA_AYUNO;
+        }
+        return ENTREGA_SIN_AYUNO;
+    }
+    @Override
+    public boolean siRequiereAyuno(){
+        return requiereAyuno;
+    }
+
 }

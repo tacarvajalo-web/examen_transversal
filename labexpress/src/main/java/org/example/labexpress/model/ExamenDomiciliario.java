@@ -95,13 +95,16 @@ public abstract class ExamenDomiciliario {
         this.estado = estado;
     }
 
-    public abstract int calculoRecargoComun();
-
-    public abstract int calculoArancelTotal();
-
-    public abstract int calculoTiempoEntrega();
-
-    public abstract String obtenerIndicaciones();
+    public int calculoRecargoComun(){
+        int recargo = 0;
+        if ("Infeccioso".equalsIgnoreCase(this.padecimiento)){
+            recargo += 8000;
+        } else if ("Cronico".equalsIgnoreCase(this.padecimiento)
+                || "Agudo".equalsIgnoreCase(this.padecimiento)){
+            recargo +=4000;
+        }
+        return recargo;
+    }
 
     public void avanzarEstado(){
         if (this.estado == null) {
@@ -116,5 +119,11 @@ public abstract class ExamenDomiciliario {
             default -> throw new IllegalStateException("Estado actual no válido: " + this.estado);
         }
     }
+    public abstract int calculoArancelTotal();
+
+    public abstract int calculoTiempoEntrega();
+
+    public abstract String obtenerIndicaciones();
+
 
 }
