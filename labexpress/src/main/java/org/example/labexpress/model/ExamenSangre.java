@@ -12,10 +12,10 @@ public class ExamenSangre extends ExamenDomiciliario implements PreparacionExame
     private int cantidadTubos;
     private boolean requiereAyuno;
 
-    public ExamenSangre(int id, String codigo, String padecimiento, String urgencia, double distanciaTraslado, String estado, int cantidadTubos, boolean requiereAyuno) {
-        super(id, codigo, padecimiento, urgencia, distanciaTraslado, estado);
+    public ExamenSangre(String codigo, String rutPaciente, String padecimiento, String urgencia, double distanciaTraslado, String fechaSolicitud, int arancelTotal, String estado, int cantidadTubos, boolean requiereAyuno) {
+        super(codigo, rutPaciente, padecimiento, urgencia, distanciaTraslado, fechaSolicitud, arancelTotal, estado);
         setCantidadTubos(cantidadTubos);
-        this.requiereAyuno = requiereAyuno;
+        setRequiereAyuno(requiereAyuno);
     }
 
     public int getCantidadTubos() {

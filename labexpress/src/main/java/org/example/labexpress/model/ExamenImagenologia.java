@@ -9,10 +9,10 @@ public class ExamenImagenologia extends ExamenDomiciliario{
     private String zonaAnatomica;
     private boolean requiereContraste;
 
-    public ExamenImagenologia(int id, String codigo, String padecimiento, String urgencia, double distanciaTraslado, String estado, String zonaAnatomica, boolean usaMedioContraste) {
-        super(id, codigo, padecimiento, urgencia, distanciaTraslado, estado);
+    public ExamenImagenologia(String codigo, String rutPaciente, String padecimiento, String urgencia, double distanciaTraslado, String fechaSolicitud, int arancelTotal, String estado, String zonaAnatomica, boolean requiereContraste) {
+        super(codigo, rutPaciente, padecimiento, urgencia, distanciaTraslado, fechaSolicitud, arancelTotal, estado);
         setZonaAnatomica(zonaAnatomica);
-        this.requiereContraste = usaMedioContraste;
+        this.requiereContraste = requiereContraste;
     }
 
     public String getZonaAnatomica() {
