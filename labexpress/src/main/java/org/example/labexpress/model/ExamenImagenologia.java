@@ -49,10 +49,34 @@ public class ExamenImagenologia extends ExamenDomiciliario {
 
     @Override
     public String obtenerIndicaciones() {
-        if (requiereContraste) {
-            return "Requiere ayuno de 6 a 8 horas y examen de creatinina vigente por administración de medio de contraste.";
+        String zona;
+        if (this.zonaAnatomica == null) {
+            zona = "";
         }
-        return "Usar ropa cómoda y retirar objetos metálicos en la zona " + zonaAnatomica.toLowerCase() + ".";
+        else {
+            zona = this.zonaAnatomica;
+        }
+
+        String textoContraste;
+        if (this.requiereContraste) {
+            textoContraste = "Incluye preparación y revisión previa por uso de medio de contraste.";
+        }
+        else {
+            textoContraste = "Sin uso de medio de Contraste";
+        }
+
+        switch (zona){
+            case "Abdominal":
+                return "Ayuno previo de 6 a 8 horas para disminuir gases; acudir con ropa cómoda." + textoContraste;
+            case "Toracica":
+                return "Acudir con ropa cómoda y sin objetos metálicos ni joyas en el tórax." + textoContraste;
+            case "Articular":
+                return "Evitar cremas o lociones en la articulación y acudir con ropa cómoda que facilite el acceso." + textoContraste;
+            case "Cardiovascular":
+                return "Acudir con ropa cómoda y sin objetos metálicos; mantener medicación habitual salvo indicación médica." + textoContraste;
+            default:
+                return "Verificar indicaciones específicas según la zona anatómica registrada." + textoContraste;
+        }
     }
 
     @Override

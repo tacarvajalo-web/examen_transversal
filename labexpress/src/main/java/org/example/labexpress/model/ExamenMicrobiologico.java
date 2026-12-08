@@ -54,17 +54,24 @@ public class ExamenMicrobiologico extends ExamenDomiciliario {
 
     @Override
     public String obtenerIndicaciones() {
-        return switch (tipoMuestra) {
+        String muestra;
+        if(tipoMuestra == null){
+            muestra = "";
+        }
+        else{
+            muestra = tipoMuestra.trim();
+        }
+        return switch (muestra) {
             case "Hisopado" ->
-                    "Evitar enjuagues, colutorios o aplicación de productos locales antes de la toma de muestra.";
+                    "Evitar enjuagues, colutorios o aplicación de productos locales antes de la toma de muestra, mantener frasco o medio estéril";
             case "Orina" ->
-                    "Realizar higiene previa, recolectar segundo chorro en frasco estéril y mantener refrigerado.";
-            case "Secreción" ->
-                    "No aplicar cremas, pomadas ni antisépticos en la zona antes de tomar la muestra.";
+                    "Realizar higiene previa, recolectar segundo chorro en frasco estéril y entregar o refrigerar según indicación.";
+            case "Secrecion" ->
+                    "No aplicar cremas, pomadas ni antisépticos en la zona antes de tomar la muestra; evitar antibióticos previos si no están indicados.";
             case "Tejido" ->
-                    "Mantener la muestra en envase estéril sellado y rotulado respetando la cadena de traslado.";
+                    "Mantener la muestra en envase estéril sellado y rotulado, evitando contaminación y respetando el traslado indicado.";
             default ->
-                    "Recolectar la muestra en envase estéril rotulado siguiendo protocolo clínico.";
+                    "Recolectar la muestra en envase estéril rotulado y seguir las instrucciones del protocolo clínico.";
         };
     }
 

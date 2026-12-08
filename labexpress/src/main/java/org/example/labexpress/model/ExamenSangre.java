@@ -1,6 +1,6 @@
 package org.example.labexpress.model;
 
-public class ExamenSangre extends ExamenDomiciliario {
+public class ExamenSangre extends ExamenDomiciliario implements PreparacionExamen {
     private static final int ARANCEL_BASE_SANGRE = 15000;
     private static final int COSTO_POR_TUBO = 2500;
     private static final int TUBOS_MINIMO = 1;
@@ -30,8 +30,14 @@ public class ExamenSangre extends ExamenDomiciliario {
 
     public boolean isRequiereAyuno() { return requiereAyuno; }
 
+    @Override
     public void setRequiereAyuno(boolean requiereAyuno) {
         this.requiereAyuno = requiereAyuno;
+    }
+
+    @Override
+    public boolean siRequiereAyuno(){
+        return requiereAyuno;
     }
 
     @Override
