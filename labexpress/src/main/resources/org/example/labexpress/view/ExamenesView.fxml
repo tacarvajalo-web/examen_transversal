@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="10.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.labexpress.controller.ExamenController">
+    <padding>
+        <Insets bottom="15.0" left="20.0" right="20.0" top="15.0"/>
+    </padding>
+
+    <Label text="Gestión de Exámenes Domiciliarios">
+        <font>
+            <Font name="System Bold" size="16.0"/>
+        </font>
+    </Label>
+
+    <GridPane hgap="10.0" vgap="8.0">
+        <Label text="Código (LAB-XXXXX):" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="LAB-10025" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Paciente (RUT):" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="cbRutPaciente" prefWidth="160.0" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+        <Label text="Tipo de Examen:" GridPane.columnIndex="4" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="cbTipoExamen" onAction="#cambiarTipoExamen" prefWidth="160.0" GridPane.columnIndex="5" GridPane.rowIndex="0"/>
+
+        <Label text="Padecimiento:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="cbPadecimiento" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Urgencia:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="cbUrgencia" prefWidth="160.0" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+        <Label text="Distancia (0.5 - 50 km):" GridPane.columnIndex="4" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtDistancia" text="5.0" GridPane.columnIndex="5" GridPane.rowIndex="1"/>
+    </GridPane>
+
+    <!-- Panel dinámico según tipo de examen -->
+    <HBox fx:id="panelSangre" alignment="CENTER_LEFT" spacing="12.0">
+        <Label text="Cantidad de tubos (1-10):"/>
+        <TextField fx:id="txtTubos" prefWidth="70.0" text="2"/>
+        <CheckBox fx:id="chkAyuno" text="Requiere Ayuno"/>
+    </HBox>
+
+    <HBox fx:id="panelImagenologia" alignment="CENTER_LEFT" managed="false" spacing="12.0" visible="false">
+        <Label text="Zona Anatómica:"/>
+        <ComboBox fx:id="cbZonaAnatomica" prefWidth="160.0"/>
+        <CheckBox fx:id="chkContraste" text="Requiere Contraste"/>
+    </HBox>
+
+    <HBox fx:id="panelMicrobiologico" alignment="CENTER_LEFT" managed="false" spacing="12.0" visible="false">
+        <Label text="Tipo de Muestra:"/>
+        <ComboBox fx:id="cbTipoMuestra" prefWidth="150.0"/>
+        <Label text="Horas de incubación (12-168):"/>
+        <TextField fx:id="txtHorasIncubacion" prefWidth="80.0" text="24"/>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Button onAction="#registrarExamen" text="Registrar Examen"/>
+        <Button onAction="#actualizarExamen" text="Actualizar Examen"/>
+        <Button onAction="#avanzarEstado" text="Avanzar Estado"/>
+        <Button onAction="#verProtocoloClinico" text="Protocolo Clínico"/>
+        <Button onAction="#eliminarExamen" text="Eliminar"/>
+        <Button onAction="#limpiarFormulario" text="Limpiar"/>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label text="Filtrar tabla por Paciente:"/>
+        <ComboBox fx:id="cbFiltroPaciente" onAction="#filtrarPorPaciente" prefWidth="180.0"/>
+    </HBox>
+
+    <TableView fx:id="tablaExamenes" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo" prefWidth="100.0" text="Código"/>
+            <TableColumn fx:id="colRut" prefWidth="110.0" text="RUT Paciente"/>
+            <TableColumn fx:id="colTipo" prefWidth="150.0" text="Tipo Examen"/>
+            <TableColumn fx:id="colPadecimiento" prefWidth="110.0" text="Padecimiento"/>
+            <TableColumn fx:id="colUrgencia" prefWidth="95.0" text="Urgencia"/>
+            <TableColumn fx:id="colDistancia" prefWidth="90.0" text="Dist. (km)"/>
+            <TableColumn fx:id="colEstado" prefWidth="140.0" text="Estado"/>
+            <TableColumn fx:id="colArancel" prefWidth="110.0" text="Arancel ($)"/>
+        </columns>
+    </TableView>
+</VBox>

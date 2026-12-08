@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="12.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.labexpress.controller.PacienteController">
+    <padding>
+        <Insets bottom="15.0" left="20.0" right="20.0" top="15.0"/>
+    </padding>
+
+    <Label text="Registro y Administración de Pacientes">
+        <font>
+            <Font name="System Bold" size="16.0"/>
+        </font>
+    </Label>
+
+    <GridPane hgap="12.0" vgap="8.0">
+        <Label text="RUT (sin puntos, con guion):" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtRut" promptText="12345678-9" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Nombre completo:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtNombre" prefWidth="240.0" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+        <Label text="Teléfono (9 dígitos):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtTelefono" promptText="912345678" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Dirección:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtDireccion" prefWidth="240.0" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+        <Label text="Previsión de salud:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <ComboBox fx:id="cbPrevision" prefWidth="160.0" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    </GridPane>
+
+    <HBox spacing="10.0">
+        <Button onAction="#registrarPaciente" text="Registrar Paciente"/>
+        <Button onAction="#actualizarPaciente" text="Actualizar Seleccionado"/>
+        <Button onAction="#eliminarPaciente" text="Eliminar Seleccionado"/>
+        <Button onAction="#limpiarFormulario" text="Limpiar Campos"/>
+    </HBox>
+
+    <TableView fx:id="tablaPacientes" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colRut" prefWidth="120.0" text="RUT"/>
+            <TableColumn fx:id="colNombre" prefWidth="250.0" text="Nombre Completo"/>
+            <TableColumn fx:id="colTelefono" prefWidth="120.0" text="Teléfono"/>
+            <TableColumn fx:id="colDireccion" prefWidth="320.0" text="Dirección"/>
+            <TableColumn fx:id="colPrevision" prefWidth="130.0" text="Previsión"/>
+        </columns>
+    </TableView>
+</VBox>
