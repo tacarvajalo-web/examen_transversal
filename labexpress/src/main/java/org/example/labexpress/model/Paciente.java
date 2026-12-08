@@ -18,58 +18,52 @@ public class Paciente {
     public Paciente() {
     }
 
-    public String getRut() {
-        return rut;
-    }
+    public String getRut() { return rut; }
 
     public void setRut(String rut) {
-        if (rut == null || rut.trim().isBlank()) {
-            throw new IllegalArgumentException("El rut del paciente no puede estar vacío.");
+        if (rut == null || !rut.trim().matches("^\\d{7,8}-[\\dkK]$")) {
+            throw new IllegalArgumentException("El RUT debe ir sin puntos y con guion (ej: 12345678-9).");
         }
-        this.rut = rut;
+        this.rut = rut.trim();
     }
 
-    public String getNombre() {
-        return nombre;
-    }
+    public String getNombre() { return nombre; }
 
     public void setNombre(String nombre) {
         if (nombre == null || nombre.trim().isBlank()) {
             throw new IllegalArgumentException("El nombre del paciente no puede estar vacío.");
         }
-        this.nombre = nombre;
+        this.nombre = nombre.trim();
     }
 
-    public String getTelefono() {
-        return telefono;
-    }
+    public String getTelefono() { return telefono; }
 
     public void setTelefono(String telefono) {
-        if (telefono == null || telefono.trim().isBlank()) {
-            throw new IllegalArgumentException("El telefono del paciente no puede estar vacío.");
+        if (telefono == null || !telefono.trim().matches("^\\d{9}$")) {
+            throw new IllegalArgumentException("El teléfono debe tener exactamente 9 dígitos numéricos.");
         }
-        this.telefono = telefono;
+        this.telefono = telefono.trim();
     }
 
-    public String getDireccion() {
-        return direccion;
-    }
+    public String getDireccion() { return direccion; }
 
     public void setDireccion(String direccion) {
         if (direccion == null || direccion.trim().isBlank()) {
             throw new IllegalArgumentException("La dirección del paciente no puede estar vacía.");
         }
-        this.direccion = direccion;
+        this.direccion = direccion.trim();
     }
 
-    public String getPrevisionSalud() {
-        return previsionSalud;
-    }
+    public String getPrevisionSalud() { return previsionSalud; }
 
     public void setPrevisionSalud(String previsionSalud) {
         if (previsionSalud == null || previsionSalud.trim().isBlank()) {
-            throw new IllegalArgumentException("La previsión de salud del paciente no puede estar vacía.");
+            throw new IllegalArgumentException("La previsión de salud no puede estar vacía.");
         }
-        this.previsionSalud = previsionSalud;
+        String p = previsionSalud.trim();
+        if (!p.equals("Fonasa") && !p.equals("Isapre") && !p.equals("Particular")) {
+            throw new IllegalArgumentException("Previsión no válida. Use: Fonasa, Isapre o Particular.");
+        }
+        this.previsionSalud = p;
     }
 }
