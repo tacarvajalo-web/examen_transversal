@@ -2,6 +2,7 @@ module org.example.labexpress {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.sql;
+    requires mysql.connector.j;
 
     opens org.example.labexpress to javafx.fxml;
     opens org.example.labexpress.controller to javafx.fxml;
